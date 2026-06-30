@@ -1,0 +1,275 @@
+{
+  "entities": {
+    "Interview": {
+      "title": "Interview",
+      "description": "A record of an AI interview session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who took the interview."
+        },
+        "company": {
+          "type": "string",
+          "description": "The target company for the interview."
+        },
+        "role": {
+          "type": "string",
+          "description": "The target role for the interview."
+        },
+        "interviewerId": {
+          "type": "string",
+          "description": "The ID of the AI interviewer persona."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the interview (e.g., Technical, Behavioral)."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "The difficulty level of the interview."
+        },
+        "score": {
+          "type": "number",
+          "description": "The final score of the interview."
+        },
+        "feedback": {
+          "type": "string",
+          "description": "Overall feedback for the interview."
+        },
+        "strengths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of strengths identified."
+        },
+        "weaknesses": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of weaknesses identified."
+        },
+        "ratings": {
+          "type": "object",
+          "description": "Specific ratings for different skills."
+        },
+        "improvementPlan": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Actionable steps for improvement."
+        },
+        "faangReadiness": {
+          "type": "string",
+          "description": "Assessment of FAANG readiness."
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "description": "The timestamp when the interview was created."
+        }
+      },
+      "required": ["userId", "company", "role", "interviewerId", "type", "difficulty", "createdAt"]
+    },
+    "Draft": {
+      "title": "Draft",
+      "description": "An auto-save code draft for an active interview room.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user."
+        },
+        "company": {
+          "type": "string",
+          "description": "The target company."
+        },
+        "role": {
+          "type": "string",
+          "description": "The target role."
+        },
+        "code": {
+          "type": "string",
+          "description": "The unsaved draft code."
+        },
+        "languageId": {
+          "type": "string",
+          "description": "The language ID selected."
+        },
+        "activeStageIndex": {
+          "type": "number",
+          "description": "The active stage index."
+        },
+        "messages": {
+          "type": "array",
+          "items": { "type": "object" },
+          "description": "The conversation history list."
+        },
+        "timeLeft": {
+          "type": "number",
+          "description": "The time remaining."
+        },
+        "currentQuestion": {
+          "type": "object",
+          "description": "The active question card details."
+        },
+        "updatedAt": {
+          "type": "timestamp",
+          "description": "Timestamp when this draft was last auto-saved."
+        }
+      },
+      "required": ["userId", "company", "role", "code", "languageId", "updatedAt"]
+    },
+    "KnowledgeProgress": {
+      "title": "KnowledgeProgress",
+      "description": "Global progress metrics for study and practice tracking.",
+      "type": "object",
+      "properties": {
+        "completedNodeIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs of the completed knowledge nodes."
+        },
+        "completedNoteIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs of the read notes segments."
+        },
+        "solvedProblemIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs of the solved LeetCode-style problem nodes."
+        },
+        "bookmarkedIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs of bookmarked nodes."
+        },
+        "studyTimeSeconds": {
+          "type": "number",
+          "description": "Total active logged focus study duration."
+        },
+        "updatedAt": {
+          "type": "timestamp"
+        }
+      }
+    },
+    "UserNote": {
+      "title": "UserNote",
+      "description": "A user-authored note, cheat sheet snippet, or annotation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nodeId": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      }
+    },
+    "CuratedProblem": {
+      "title": "CuratedProblem",
+      "description": "Verified metadata for a coding problem.",
+      "type": "object",
+      "properties": {
+        "problemId": { "type": "string" },
+        "title": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "pattern": { "type": "string" },
+        "topic": { "type": "string" },
+        "subtopic": { "type": "string" },
+        "companies": { "type": "array", "items": { "type": "string" } },
+        "interviewFrequency": { "type": "string" },
+        "source": { "type": "string" },
+        "lastVerifiedDate": { "type": "string" },
+        "problemLink": { "type": "string" },
+        "editorial": { "type": "string" },
+        "complexity": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "revisionPriority": { "type": "string" },
+        "relatedProblems": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["problemId", "title", "difficulty", "interviewFrequency"]
+    },
+    "CuratedCompany": {
+      "title": "CuratedCompany",
+      "description": "Verified metadata for a company's hiring and interview statistics.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string" },
+        "name": { "type": "string" },
+        "verificationSource": { "type": "string" },
+        "verificationDate": { "type": "string" },
+        "confidenceLevel": { "type": "string" },
+        "lastUpdated": { "type": "string" },
+        "interviewFrequency": { "type": "string" }
+      },
+      "required": ["companyId", "name", "verificationSource", "confidenceLevel"]
+    },
+    "CuratedRoadmap": {
+      "title": "CuratedRoadmap",
+      "description": "Professional curated learning roadmap guide.",
+      "type": "object",
+      "properties": {
+        "roadmapId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "company": { "type": "string" },
+        "packageLevel": { "type": "string" },
+        "description": { "type": "string" },
+        "estimatedCompletionTime": { "type": "string" },
+        "learningObjectives": { "type": "array", "items": { "type": "string" } },
+        "prerequisites": { "type": "array", "items": { "type": "string" } },
+        "timeline": { "type": "string" },
+        "conceptProgression": { "type": "array", "items": { "type": "object" } },
+        "studyMilestones": { "type": "array", "items": { "type": "string" } },
+        "recommendedPracticeSequence": { "type": "array", "items": { "type": "string" } },
+        "revisionSchedule": { "type": "array", "items": { "type": "string" } },
+        "companyPrepStrategy": { "type": "string" },
+        "interviewTips": { "type": "array", "items": { "type": "string" } },
+        "commonMistakes": { "type": "array", "items": { "type": "string" } },
+        "advancedResources": { "type": "array", "items": { "type": "string" } },
+        "finalChecklist": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["roadmapId", "title", "targetRole"]
+    }
+  },
+  "firestore": {
+    "/interviews/{interviewId}": {
+      "schema": {
+        "$ref": "#/entities/Interview"
+      },
+      "description": "Stores all interview sessions."
+    },
+    "/users/{userId}/drafts/{draftId}": {
+      "schema": {
+        "$ref": "#/entities/Draft"
+      },
+      "description": "Stores auto-saved IDE code drafts for a user."
+    },
+    "/users/{userId}/knowledge_progress/stats": {
+      "schema": {
+        "$ref": "#/entities/KnowledgeProgress"
+      },
+      "description": "Stores current educational progress and study metrics for the user."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/UserNote"
+      },
+      "description": "Stores custom user-authored notes and custom annotations in the knowledge hub."
+    },
+    "/curated_problems/{problemId}": {
+      "schema": {
+        "$ref": "#/entities/CuratedProblem"
+      },
+      "description": "Curated problems verified metadata."
+    },
+    "/curated_companies/{companyId}": {
+      "schema": {
+        "$ref": "#/entities/CuratedCompany"
+      },
+      "description": "Curated company hiring statistics and interview frequency data."
+    },
+    "/curated_roadmaps/{roadmapId}": {
+      "schema": {
+        "$ref": "#/entities/CuratedRoadmap"
+      },
+      "description": "Curated professional multi-page roadmap data guides."
+    }
+  }
+}

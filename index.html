@@ -1,0 +1,66 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Global error interceptor to safely handle cross-origin Script error or generic analytics blockages in specific environments/iframes
+      window.addEventListener('error', function (e) {
+        if (e.message && (
+          e.message.toLowerCase().includes('script error') || 
+          e.message.toLowerCase().includes('google') || 
+          e.message.toLowerCase().includes('gtag') ||
+          e.message.toLowerCase().includes('monaco') ||
+          e.message.toLowerCase().includes('extension')
+        )) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          return true;
+        }
+      }, true);
+
+      window.onerror = function (message, url, line, col, error) {
+        if (typeof message === 'string' && (
+          message.toLowerCase().includes('script error') || 
+          message.toLowerCase().includes('google') || 
+          message.toLowerCase().includes('gtag') ||
+          message.toLowerCase().includes('monaco') ||
+          message.toLowerCase().includes('extension')
+        )) {
+          return true; // suppresses cross-origin error propagation
+        }
+        return false;
+      };
+
+      window.addEventListener('unhandledrejection', function (e) {
+        const reasonStr = e.reason && (e.reason.message || e.reason.toString()).toLowerCase();
+        if (reasonStr && (
+          reasonStr.includes('script error') || 
+          reasonStr.includes('google') || 
+          reasonStr.includes('gtag') ||
+          reasonStr.includes('monaco') ||
+          reasonStr.includes('extension')
+        )) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+    </script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXQ2DVNV5M" crossorigin="anonymous"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZXQ2DVNV5M');
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

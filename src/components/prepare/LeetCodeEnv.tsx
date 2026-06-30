@@ -179,10 +179,16 @@ interface LeetCodeEnvProps {
   user?: any;
   onNavigate?: (view: string) => void;
   onStartInterview?: (company: string, role: string, interviewerId: string, difficulty: string, resumeText: string) => void;
+<<<<<<< HEAD
   onStartCoding?: (problemId: string) => void;
 }
 
 export const LeetCodeEnv: React.FC<LeetCodeEnvProps> = ({ user, onNavigate, onStartInterview, onStartCoding }) => {
+=======
+}
+
+export const LeetCodeEnv: React.FC<LeetCodeEnvProps> = ({ user, onNavigate, onStartInterview }) => {
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   const [problems, setProblems] = useState<PracticeProblem[]>(DEFAULT_PROBLEMS);
   const [activeProblem, setActiveProblem] = useState<PracticeProblem | null>(null);
 
@@ -819,6 +825,7 @@ export const LeetCodeEnv: React.FC<LeetCodeEnvProps> = ({ user, onNavigate, onSt
                 <td className="p-4 text-emerald-400 font-black">{prob.packages || "30 LPA+"}</td>
                 <td className="p-4 text-center">
                   <button
+<<<<<<< HEAD
                     onClick={() => {
                       if (onStartCoding) {
                         onStartCoding(prob.id);
@@ -826,6 +833,9 @@ export const LeetCodeEnv: React.FC<LeetCodeEnvProps> = ({ user, onNavigate, onSt
                         setActiveProblem(prob);
                       }
                     }}
+=======
+                    onClick={() => setActiveProblem(prob)}
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
                     className="py-2 px-4 bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-black rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mx-auto"
                   >
                     <Code size={11} /> Practice Mode

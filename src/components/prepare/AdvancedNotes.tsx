@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import React, { useState, useEffect, useRef, useMemo } from "react";
+=======
+import React, { useState, useEffect, useRef } from "react";
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
 import { 
   BookOpen, 
   Download, 
@@ -17,8 +21,11 @@ import {
   CheckCircle2, 
   X, 
   Play, 
+<<<<<<< HEAD
   Pause,
   RotateCcw,
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   Terminal, 
   ArrowRight, 
   Loader2, 
@@ -42,6 +49,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { jsPDF } from "jspdf";
 import { auth, db } from "../../firebase";
+<<<<<<< HEAD
 import { doc, getDoc, setDoc, serverTimestamp, collection, getDocs } from "firebase/firestore";
 import Markdown from "react-markdown";
 import { 
@@ -53,6 +61,10 @@ import {
   CuratedRoadmapInfo 
 } from "./curatedData";
 import { useSearchEngine, SearchResultItem, AutocompleteSuggestion } from "../../hooks/useSearchEngine";
+=======
+import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import Markdown from "react-markdown";
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
 
 // ============================================================================
 // SYSTEM ARCHITECTURE: MASTER SYLLABUS DATA DICTIONARY
@@ -153,6 +165,7 @@ const SUBJECT_TOPICS: Record<string, string[]> = {
 // COMPILATION ENGINE FOR HIGH-QUALITY DYNAMIC EDUCATIONAL SYLLABUS
 // ============================================================================
 
+<<<<<<< HEAD
 export interface DynamicCompanyFreq {
   frequency: "Very Frequently Asked" | "Frequently Asked" | "Occasionally Asked" | "Historical" | "Not Yet Verified";
   verificationSource: string;
@@ -161,6 +174,8 @@ export interface DynamicCompanyFreq {
   lastUpdated: string;
 }
 
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
 export interface DynamicContent {
   overview: string;
   theory: string;
@@ -172,11 +187,24 @@ export interface DynamicContent {
   problems: Array<{ id: string; title: string; difficulty: "Easy" | "Medium" | "Hard" | "Expert"; acceptance: string; askedIn: string[] }>;
   cheatSheetBullets: string[];
   roadmapTimeline: Array<{ step: number; title: string; desc: string; target: string }>;
+<<<<<<< HEAD
   companies: Record<string, DynamicCompanyFreq>;
+=======
+  companies: {
+    google: number;
+    amazon: number;
+    meta: number;
+    microsoft: number;
+    uber: number;
+    adobe: number;
+    atlassian: number;
+  };
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   trends: string;
 }
 
 // Global cached intelligence compiler
+<<<<<<< HEAD
 export const getHydratedContent = (
   subjectId: string, 
   topicTitle: string,
@@ -187,6 +215,21 @@ export const getHydratedContent = (
   
   // Base categories
   let difficulty: "Easy" | "Medium" | "Hard" | "Expert" = "Medium";
+=======
+export const getHydratedContent = (subjectId: string, topicTitle: string): DynamicContent => {
+  const sanitizeTitle = topicTitle.toLowerCase();
+  
+  // Custom metadata ranges based on topic properties
+  let googleFreq = 30 + Math.floor(Math.random() * 66);
+  let amazonFreq = 40 + Math.floor(Math.random() * 56);
+  let metaFreq = 20 + Math.floor(Math.random() * 76);
+  let microsoftFreq = 50 + Math.floor(Math.random() * 46);
+  let uberFreq = 15 + Math.floor(Math.random() * 70);
+  let adobeFreq = 30 + Math.floor(Math.random() * 60);
+  let atlassianFreq = 20 + Math.floor(Math.random() * 65);
+  let difficulty: "Easy" | "Medium" | "Hard" | "Expert" = "Medium";
+  
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   if (["complexity analysis", "arrays", "recursion", "linked lists", "stack", "encapsulation & abstraction", "osi & tcp/ip layering"].includes(sanitizeTitle)) {
     difficulty = "Easy";
   } else if (["segment tree", "fenwick tree", "advanced graphs", "advanced dp", "distributed databases", "transformer architectures", "link cut tree", "heavy light decomposition", "database sharding"].includes(sanitizeTitle)) {
@@ -258,6 +301,7 @@ export const getHydratedContent = (
     ];
   }
 
+<<<<<<< HEAD
   // Derive problems dynamically from Curated Problems List
   const activeProblemsList = curatedProblemsList || CURATED_PROBLEMS;
   const activeCompaniesRecord = curatedCompaniesRecord || CURATED_COMPANIES;
@@ -283,6 +327,14 @@ export const getHydratedContent = (
           askedIn: [] 
         }
       ];
+=======
+  // Create mock-real problems list
+  const problems: Array<{ id: string; title: string; difficulty: "Easy" | "Medium" | "Hard" | "Expert"; acceptance: string; askedIn: string[] }> = [
+    { id: `p-${sanitizeTitle}-1`, title: `Optimal state partition of ${topicTitle}`, difficulty: difficulty, acceptance: "64.3%", askedIn: ["Google", "Meta"] },
+    { id: `p-${sanitizeTitle}-2`, title: `Design dynamic ${topicTitle} processor`, difficulty: (difficulty === "Hard" ? "Expert" : "Medium") as "Easy" | "Medium" | "Hard" | "Expert", acceptance: "41.8%", askedIn: ["Amazon", "Uber"] },
+    { id: `p-${sanitizeTitle}-3`, title: `Verify invariant bounds of ${topicTitle}`, difficulty: "Hard" as "Easy" | "Medium" | "Hard" | "Expert", acceptance: "28.5%", askedIn: ["Microsoft", "Atlassian"] }
+  ];
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
 
   const cheatSheetBullets = [
     `Ensure to check edge cases (empty collections, limit values overflow representation bounds).`,
@@ -297,6 +349,7 @@ export const getHydratedContent = (
     { step: 3, title: "Scale to Distributed Pipeline Systems", desc: "Replicate datasets, shard data keys across master/replica configurations, optimize database states.", target: "Staff Architect" }
   ];
 
+<<<<<<< HEAD
   // Derive static, verified frequencies for each company based on our Curated Database
   const companiesFreqs: Record<string, DynamicCompanyFreq> = {};
   
@@ -313,6 +366,8 @@ export const getHydratedContent = (
     };
   });
 
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   return {
     overview: `This module analyzes the algorithmic balance, cache alignments, and runtime trade-offs of ${topicTitle}. Learn how global software teams leverage these properties to build high-performance systems.`,
     theory: theoryText,
@@ -330,8 +385,21 @@ export const getHydratedContent = (
     problems,
     cheatSheetBullets,
     roadmapTimeline,
+<<<<<<< HEAD
     companies: companiesFreqs,
     trends: `Google and Meta focus heavily on optimal memory management and contiguous layout structures for ${topicTitle}. Verified datasets indicate highly specific testing constraints on L4/L5 screening panels.`
+=======
+    companies: {
+      google: googleFreq,
+      amazon: amazonFreq,
+      meta: metaFreq,
+      microsoft: microsoftFreq,
+      uber: uberFreq,
+      adobe: adobeFreq,
+      atlassian: atlassianFreq
+    },
+    trends: `Google has focused on ${topicTitle} as an entry-ticket screening step. Meta focuses on in-place mutations (${difficulty} difficulty profile). Amazon tests concurrency locks under high thread load conditions.`
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   };
 };
 
@@ -368,7 +436,11 @@ export const compileCompleteTree = (): KnowledgeTreeElement[] => {
       });
 
       // 3. Add Subtopic File Nodes for each Topic
+<<<<<<< HEAD
       const subtopics = ["Concepts", "Problems", "Company Questions", "Cheat Sheets", "Roadmaps", "Visualizations", "Practice Sets"];
+=======
+      const subtopics = ["Concepts", "Problems", "Company Questions", "Cheat Sheets", "Roadmaps"];
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
       subtopics.forEach((sub, sIdx) => {
         const fileId = `${topicId}-${sub.toLowerCase().replace(/\s+/g, "-")}`;
         result.push({
@@ -392,12 +464,16 @@ export const compileCompleteTree = (): KnowledgeTreeElement[] => {
 // MAIN COMPONENT DEFINITION: ADVANCED NOTES (KNOWLEDGE HUB OPERATING SYSTEM)
 // ============================================================================
 
+<<<<<<< HEAD
 interface AdvancedNotesProps {
   onNavigate?: (view: any) => void;
   onStartCoding?: (problemId: string) => void;
 }
 
 export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStartCoding }) => {
+=======
+export const AdvancedNotes: React.FC = () => {
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // Views: 'explorer' | 'roadmap' | 'graph' | 'table' | 'company'
   const [activeView, setActiveView] = useState<"explorer" | "roadmap" | "graph" | "table" | "company">("explorer");
   
@@ -433,15 +509,23 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   const [sidebarWidth, setSidebarWidth] = useState<number>(320);
   
   // Global Educational Progress Stats
+<<<<<<< HEAD
   const [completedNodeIds, setCompletedNodeIds] = useState<string[]>([]); // notes sections read
   const [solvedProblemIds, setSolvedProblemIds] = useState<string[]>([]); // solved problems list
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]); // bookmarked elements
   const [studyTimeSeconds, setStudyTimeSeconds] = useState<number>(0); // Start at 0 seconds (real duration tracker)
   const [currentTime, setCurrentTime] = useState<Date>(new Date()); // Live system clock date & time
+=======
+  const [completedNodeIds, setCompletedNodeIds] = useState<string[]>(["dsa-complexity-analysis-concepts"]); // notes sections read
+  const [solvedProblemIds, setSolvedProblemIds] = useState<string[]>([]); // solved problems list
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]); // bookmarked elements
+  const [studyTimeSeconds, setStudyTimeSeconds] = useState<number>(4500); // 1h 15m focus duration
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   const [downloadCount, setDownloadCount] = useState<number>(0);
   const [compilingPdf, setCompilingPdf] = useState<boolean>(false);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   
+<<<<<<< HEAD
   // Curated datasets with Firebase sync state
   const [curatedProblems, setCuratedProblems] = useState<CuratedProblemInfo[]>(CURATED_PROBLEMS);
   const [curatedCompanies, setCuratedCompanies] = useState<Record<string, CuratedCompanyInfo>>(CURATED_COMPANIES);
@@ -449,6 +533,8 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   const [dbSyncStatus, setDbSyncStatus] = useState<"synced" | "offline" | "syncing">("offline");
   const [lastSyncTime, setLastSyncTime] = useState<string>("");
 
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // Sandboxing Playground IDE simulated variables
   const [sandboxLang, setSandboxLang] = useState<string>("typescript");
   const [sandboxCode, setSandboxCode] = useState<string>("");
@@ -459,6 +545,7 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   // Active User State
   const [currentUserEmail, setCurrentUserEmail] = useState<string>("yerlasumanth16@gmail.com");
 
+<<<<<<< HEAD
   // --- LIVE DATA INTELLIGENCE & SYNC ENGINE STATE ---
   const [isLiveSyncing, setIsLiveSyncing] = useState<boolean>(false);
   const [liveSyncLogs, setLiveSyncLogs] = useState<string[]>([]);
@@ -535,10 +622,16 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
     return getAutocompleteSuggestions(searchQuery);
   }, [searchQuery, getAutocompleteSuggestions]);
 
+=======
+  // Load complete compiled syllabus tree mapping
+  const masterTree = compileCompleteTree();
+
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // ============================================================================
   // SECURE FIRESTORE SYNCHRONIZATION WORKFLOWS
   // ============================================================================
 
+<<<<<<< HEAD
   // Sync Timer duration progress & Real-Time system clock update
   useEffect(() => {
     const studyTimer = setInterval(() => {
@@ -614,6 +707,16 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
     }
   };
 
+=======
+  // Sync Timer duration progress
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setStudyTimeSeconds(prev => prev + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // Fetch educational progress state from local & Firestore database
   useEffect(() => {
     const loadState = async () => {
@@ -649,9 +752,12 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
           setIsSyncing(false);
         }
       }
+<<<<<<< HEAD
 
       // Trigger Curated Data synchronization
       await syncCuratedDataWithFirebase();
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
     };
     
     loadState();
@@ -727,8 +833,13 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
 
   // Hydrate premium syllabus text for active selection
   const topicData = activeTopicNode && activeCategoryNode 
+<<<<<<< HEAD
     ? getHydratedContent(activeCategoryNode.id, activeTopicNode.title, curatedProblems, curatedCompanies)
     : getHydratedContent("dsa", "Complexity Analysis", curatedProblems, curatedCompanies);
+=======
+    ? getHydratedContent(activeCategoryNode.id, activeTopicNode.title)
+    : getHydratedContent("dsa", "Complexity Analysis");
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
 
   // Keep sandbox code code-template synchronized with active topic code snippets
   useEffect(() => {
@@ -758,7 +869,11 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   };
 
   // ============================================================================
+<<<<<<< HEAD
   // GLOBAL SEARCH & AUTO-EXPANSION ALGORITHM (Synonyms + Typo Tolerance)
+=======
+  // GLOBAL SEARCH & AUTO-EXPANSION ALGORITHM
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // ============================================================================
 
   // Trigger fuzzy text lookup
@@ -769,6 +884,7 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
       return;
     }
 
+<<<<<<< HEAD
     const matches: string[] = [];
     const forceExpand: Record<string, boolean> = { ...expandedNodes };
 
@@ -845,11 +961,40 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
             forceExpand[fileTopic.id] = true;
             matches.push(fileTopic.id);
             const fileCat = masterTree.find(c => c.id === fileTopic.parentId) as CategoryNode | undefined;
+=======
+    const term = queryStr.toLowerCase().trim();
+    const matches: string[] = [];
+    const forceExpand: Record<string, boolean> = { ...expandedNodes };
+
+    masterTree.forEach(node => {
+      if (node.nodeType === "subtopic") {
+        const fileTopic = masterTree.find(t => t.id === node.parentId) as TopicNode | undefined;
+        const fileCat = fileTopic ? (masterTree.find(c => c.id === fileTopic.parentId) as CategoryNode | undefined) : undefined;
+        
+        // Match conditions: title, theory, tags, companies, problems
+        const matchTitle = node.title.toLowerCase().includes(term);
+        const matchTopicTitle = fileTopic?.title.toLowerCase().includes(term);
+        const matchCatTitle = fileCat?.title.toLowerCase().includes(term);
+        
+        const matchingHydration = fileTopic && fileCat ? getHydratedContent(fileCat.id, fileTopic.title) : null;
+        const matchTheory = matchingHydration?.theory.toLowerCase().includes(term) || false;
+        const matchTags = matchingHydration?.cheatSheetBullets.some(b => b.toLowerCase().includes(term)) || false;
+        const matchAskedCompanies = matchingHydration?.problems.some(p => p.askedIn.some(c => c.toLowerCase().includes(term))) || false;
+
+        if (matchTitle || matchTopicTitle || matchCatTitle || matchTheory || matchTags || matchAskedCompanies) {
+          matches.push(node.id);
+          
+          // Trace up to auto-expand parent nodes!
+          if (fileTopic) {
+            forceExpand[fileTopic.id] = true;
+            matches.push(fileTopic.id);
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
             if (fileCat) {
               forceExpand[fileCat.id] = true;
               matches.push(fileCat.id);
             }
           }
+<<<<<<< HEAD
         } else if (node.nodeType === "topic") {
           forceExpand[node.id] = true;
           const fileCat = masterTree.find(c => c.id === node.parentId) as CategoryNode | undefined;
@@ -857,6 +1002,8 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
             forceExpand[fileCat.id] = true;
             matches.push(fileCat.id);
           }
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
         }
       }
     });
@@ -864,13 +1011,19 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
     setExpandedNodes(forceExpand);
     setHighlightedNodes(matches);
 
+<<<<<<< HEAD
     // Auto-navigate to top semantic result or matching node if available
     const leafMatch = matches.find(id => id.includes("-concepts") || id.includes("-problems") || id.includes("-company-questions") || id.includes("-cheat-sheets") || id.includes("-roadmaps") || id.includes("-visualizations") || id.includes("-practice-sets"));
+=======
+    // If matches found, jump to the first matching leaf file node auto-actively!
+    const leafMatch = matches.find(id => id.includes("-concepts") || id.includes("-problems") || id.includes("-company-questions") || id.includes("-cheat-sheets") || id.includes("-roadmaps"));
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
     if (leafMatch) {
       handleSelectFile(leafMatch);
     }
   };
 
+<<<<<<< HEAD
   const handleSelectAutocomplete = (sug: AutocompleteSuggestion) => {
     if (sug.targetId) {
       let targetNodeId = sug.targetId;
@@ -929,6 +1082,8 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
     setSearchQuery("");
   };
 
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // Clear query parameters
   const clearFilters = () => {
     setFilterDifficulty("all");
@@ -949,11 +1104,17 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   const countNotesRead = completedNodeIds.length;
   
   // High fidelity calculations for Mastery and FAANG readiness ratios
+<<<<<<< HEAD
   const rawMastery = countTotalFiles > 0 
     ? Math.min(100, ((countNotesRead + countSolved * 3) / (countTotalFiles * 1.5)) * 100)
     : 0;
   const masteryScore = Math.round(rawMastery * 100) / 100;
   const masteryScoreFormatted = masteryScore % 1 === 0 ? masteryScore.toString() : masteryScore.toFixed(2);
+=======
+  const masteryScore = countTotalFiles > 0 
+    ? Math.min(100, Math.round(((countNotesRead + countSolved * 3) / (countTotalFiles * 1.5)) * 100))
+    : 0;
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
 
   const interviewReadiness = Math.min(100, Math.round(masteryScore * 0.92 + countSolved * 2));
   const companyReadiness = {
@@ -966,13 +1127,18 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   // PDF DOWNLOAD EXPORTER (HIGH-FIDELITY JS-PDF HANDLER)
   // ============================================================================
 
+<<<<<<< HEAD
   const triggerPDFCompile = (mode: "node" | "cheatsheet" | "problems" | "pack" | "roadmap", targetRoadmapId?: string) => {
+=======
+  const triggerPDFCompile = (mode: "node" | "cheatsheet" | "problems" | "pack") => {
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
     setCompilingPdf(true);
     try {
       const pdf = new jsPDF();
       const nodeTitle = activeTopicNode?.title || "Educational Guide";
       const catTitle = activeCategoryNode?.title || "System Architecture";
       
+<<<<<<< HEAD
       let currentPageNum = 1;
       let cursorY = 40;
 
@@ -1794,12 +1960,103 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
 
     } catch (e) {
       console.warn("Compilation of professional publication-quality PDF failed: ", e);
+=======
+      // Styling and header
+      pdf.setFillColor(3, 7, 18); // Dark background block header
+      pdf.rect(10, 10, 190, 25, "F");
+      
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(16);
+      pdf.text("KNOWLEDGE HUB INTELLIGENCE MATRIX", 15, 20);
+      
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      pdf.text(`Subject Area: ${catTitle} > ${nodeTitle} | Tracked Mastery: ${masteryScore}%`, 15, 28);
+      
+      // Content divider line
+      pdf.setDrawColor(6, 182, 212); // Cyan theme marker line
+      pdf.setLineWidth(1);
+      pdf.line(10, 40, 200, 40);
+      
+      pdf.setTextColor(30, 41, 59); // Dark slate headings
+      
+      let cursorY = 50;
+
+      if (mode === "node" || mode === "pack") {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(13);
+        pdf.text("THEORETICAL ANALYSIS & SYSTEMS CRITERIA", 12, cursorY);
+        cursorY += 8;
+        
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(10);
+        const splitTheory = pdf.splitTextToSize(topicData.theory, 180);
+        pdf.text(splitTheory, 12, cursorY);
+        cursorY += splitTheory.length * 5 + 10;
+        
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        pdf.text(`Complexity Profiling Metrics:`, 12, cursorY);
+        cursorY += 6;
+        pdf.setFont("helvetica", "normal");
+        pdf.text(`Time Complexity: ${topicData.complexity.time}`, 15, cursorY);
+        cursorY += 5;
+        pdf.text(`Space Complexity: ${topicData.complexity.space}`, 15, cursorY);
+        cursorY += 12;
+      }
+
+      if (cursorY > 240) { pdf.addPage(); cursorY = 20; }
+
+      if (mode === "cheatsheet" || mode === "pack") {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(13);
+        pdf.text("PRODUCTION REFERENCE CHEAT SHEET", 12, cursorY);
+        cursorY += 8;
+        
+        topicData.cheatSheetBullets.forEach((bullet, bidx) => {
+          pdf.setFont("helvetica", "normal");
+          pdf.setFontSize(10);
+          const splitBullet = pdf.splitTextToSize(`* ${bullet}`, 175);
+          pdf.text(splitBullet, 15, cursorY);
+          cursorY += splitBullet.length * 5 + 3;
+        });
+        cursorY += 8;
+      }
+
+      if (cursorY > 240) { pdf.addPage(); cursorY = 20; }
+
+      if (mode === "problems" || mode === "pack") {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(13);
+        pdf.text("FAANG TARGETED PROBLEMS SCRIPTHOLD", 12, cursorY);
+        cursorY += 8;
+        
+        topicData.problems.forEach((p, pidx) => {
+          pdf.setFont("helvetica", "bold");
+          pdf.setFontSize(10);
+          pdf.text(`${pidx + 1}. ${p.title} (${p.difficulty}) - Accept: ${p.acceptance}`, 14, cursorY);
+          cursorY += 5;
+          pdf.setFont("helvetica", "normal");
+          pdf.text(`Asked In: ${p.askedIn.join(", ")}`, 18, cursorY);
+          cursorY += 8;
+        });
+      }
+
+      // Save document
+      const fileName = `${catTitle}_${nodeTitle}_${mode}.pdf`.replace(/\s+/g, "_");
+      pdf.save(fileName);
+      setDownloadCount(prev => prev + 1);
+    } catch (e) {
+      console.warn("Compilation failed: ", e);
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
     } finally {
       setCompilingPdf(false);
     }
   };
 
   // ============================================================================
+<<<<<<< HEAD
   // LIVE INTELLIGENCE SYNC ENGINE PIPELINE SIMULATOR
   // ============================================================================
 
@@ -1852,6 +2109,8 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   };
 
   // ============================================================================
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // LOCAL CODE SANDBOX IDE SIMULATOR
   // ============================================================================
 
@@ -1903,6 +2162,7 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   };
 
   // ============================================================================
+<<<<<<< HEAD
   // SOURCE AUDIT LEDGER COMPONENT HELPER
   // ============================================================================
 
@@ -1993,6 +2253,8 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
   };
 
   // ============================================================================
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // RENDERING LAYOUT ELEMENTS
   // ============================================================================
 
@@ -2000,7 +2262,11 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
     <div id="knowledge_hub_root" className="min-h-screen bg-[#030712] text-white font-sans selection:bg-[#06B6D4] selection:text-black antialiased flex flex-col">
       
       {/* GLOBAL TELEMETRY / STATUS METRIC HEADER */}
+<<<<<<< HEAD
       <div id="master_hub_stats_bar" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 p-5 px-6 border-b border-gray-900 bg-[#070e1b]/92 shrink-0">
+=======
+      <div id="master_hub_stats_bar" className="grid grid-cols-1 md:grid-cols-4 gap-4 p-5 px-6 border-b border-gray-900 bg-[#070e1b]/92 shrink-0">
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
         
         {/* Global Mastery Metric Block */}
         <div id="stat_mastery_card" className="flex items-center gap-4 bg-[#111827] border border-gray-900 p-4 rounded-xl">
@@ -2010,7 +2276,11 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
           <div className="flex-1 min-w-0">
             <p className="text-[10px] text-gray-500 font-extrabold tracking-widest uppercase">Global Mastery</p>
             <div className="flex items-baseline gap-2 mt-0.5">
+<<<<<<< HEAD
               <span className="text-xl font-extrabold text-white">{masteryScoreFormatted}%</span>
+=======
+              <span className="text-xl font-extrabold text-white">{masteryScore}%</span>
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
               <span className="text-[10px] text-gray-400 font-semibold">completed</span>
             </div>
             <div className="w-full bg-[#111827] border border-gray-800 h-1 rounded-full mt-1.5 overflow-hidden">
@@ -2030,7 +2300,11 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
               {completedNodeIds.length} <span className="text-xs text-slate-500 font-bold">/ {countTotalFiles}</span>
             </p>
             <div className="w-full bg-[#111827] border border-gray-800 h-1 rounded-full mt-1.5 overflow-hidden">
+<<<<<<< HEAD
               <div className="bg-[#10B981] h-full rounded-full transition-all duration-300" style={{ width: `${Math.min(100, Math.round((completedNodeIds.length / countTotalFiles) * 105))}%` }} />
+=======
+              <div className="bg-[#10B981] h-full rounded-full transition-all duration-300" style={{ width: `${Math.min(100, Math.round((completedNodeIds.length / countTotalFiles) * 100))}%` }} />
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
             </div>
           </div>
         </div>
@@ -2046,7 +2320,11 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
               {solvedProblemIds.length} <span className="text-xs text-slate-500 font-bold">unlocked</span>
             </p>
             <div className="flex items-center gap-1.5 mt-1 text-[10px] text-gray-400">
+<<<<<<< HEAD
               <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4] animate-ping" />
+=======
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
               <span>Syllabus limits tracking</span>
             </div>
           </div>
@@ -2054,20 +2332,30 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
 
         {/* Timer Tracking Block */}
         <div id="stat_focus_timer" className="flex items-center gap-4 bg-[#111827] border border-gray-900 p-4 rounded-xl">
+<<<<<<< HEAD
           <div className="p-3 bg-amber-500/10 rounded-lg text-amber-400 shrink-0">
             <Activity className="w-5 h-5" />
+=======
+          <div className="p-3 bg-cyan-500/10 rounded-lg text-cyan-400 shrink-0">
+            <Clock className="w-5 h-5" />
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-[10px] text-gray-500 font-extrabold tracking-widest uppercase">Study Focus Logger</p>
             <p className="text-xl font-extrabold text-white mt-0.5 font-mono">
               {Math.floor(studyTimeSeconds / 3600)}h {Math.floor((studyTimeSeconds % 3600) / 60)}m{" "}
+<<<<<<< HEAD
               <span className="text-xs text-amber-400 animate-pulse">{studyTimeSeconds % 60}s</span>
+=======
+              <span className="text-xs text-[#06B6D4] animate-pulse">{studyTimeSeconds % 60}s</span>
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
             </p>
             <p className="text-[9px] text-emerald-400 mt-1 font-bold flex items-center gap-1">
               {isSyncing ? "● Syncing with Cloud..." : "● Local database safe"}
             </p>
           </div>
         </div>
+<<<<<<< HEAD
 
         {/* Real-time System clock ticker card (Ensuring real time with date & time) */}
         <div id="stat_system_clock" className="flex items-center gap-4 bg-[#111827] border border-gray-900 p-4 rounded-xl">
@@ -2084,6 +2372,8 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
             </p>
           </div>
         </div>
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
       </div>
 
       {/* MASTER VEHICLE VIEWS SWITCHER SUBBAR */}
@@ -2175,6 +2465,7 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                     <X size={12} />
                   </button>
                 )}
+<<<<<<< HEAD
 
                 {/* Autocomplete suggestions dropdown */}
                 {searchQuery && (
@@ -2244,6 +2535,8 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                     )}
                   </div>
                 )}
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
               </div>
 
               {/* Advanced Filters */}
@@ -2658,6 +2951,7 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                               
                               <button
                                 onClick={() => {
+<<<<<<< HEAD
                                   if (onStartCoding) {
                                     let targetId = "LC-76";
                                     if (p.title.includes("Minimum Window") || p.title.includes("Substring")) {
@@ -2675,6 +2969,12 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                                     setSandboxCode(`// Attempt question: ${p.title} (${p.difficulty})\nexport function solveChallenge(nums: number[]): any {\n  // Implement dynamic bounds code here\n  console.log("Analyzing index points...");\n  return nums.length;\n}`);
                                     document.getElementById("ide-sandbox-playground")?.scrollIntoView({ behavior: "smooth" });
                                   }
+=======
+                                  // Seed sandbox with clean solver mock logic
+                                  setSandboxCode(`// Attempt question: ${p.title} (${p.difficulty})\nexport function solveChallenge(nums: number[]): any {\n  // Implement dynamic bounds code here\n  console.log("Analyzing index points...");\n  return nums.length;\n}`);
+                                  // Jump view down to Sandbox
+                                  document.getElementById("ide-sandbox-playground")?.scrollIntoView({ behavior: "smooth" });
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
                                 }}
                                 className="px-2.5 py-1 bg-violet-650 hover:bg-violet-600 rounded text-[10px] font-extrabold tracking-wider uppercase transition-all"
                               >
@@ -2700,6 +3000,7 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
 
                     {/* Micro Frequency heatmap bars */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+<<<<<<< HEAD
                       {Object.keys(topicData.companies).map((cid) => {
                         const coInfo = topicData.companies[cid];
                         const name = cid.toUpperCase();
@@ -2773,6 +3074,26 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                           </div>
                         );
                       })}
+=======
+                      {[
+                        { name: "Google Frequency", val: topicData.companies.google, color: "bg-[#06B6D4]" },
+                        { name: "Amazon Frequency", val: topicData.companies.amazon, color: "bg-indigo-400" },
+                        { name: "Meta Frequency", val: topicData.companies.meta, color: "bg-[#06B6D4]" },
+                        { name: "Microsoft Frequency", val: topicData.companies.microsoft, color: "bg-indigo-455" },
+                        { name: "Uber Frequency", val: topicData.companies.uber, color: "bg-zinc-300" },
+                        { name: "Atlassian Frequency", val: topicData.companies.atlassian, color: "bg-cyan-500" }
+                      ].map((co, cidx) => (
+                        <div key={cidx} className="bg-gray-950/30 border border-gray-900 p-3.5 rounded-xl">
+                          <div className="flex justify-between text-xs font-bold text-gray-300 mb-1.5">
+                            <span>{co.name}</span>
+                            <span>{co.val}%</span>
+                          </div>
+                          <div className="w-full bg-[#111827] border border-gray-800 h-2 rounded-full overflow-hidden">
+                            <div className={`${co.color} h-full transition-all duration-500`} style={{ width: `${co.val}%` }} />
+                          </div>
+                        </div>
+                      ))}
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
                     </div>
 
                     {/* Recruiter Strategy Advice */}
@@ -2863,6 +3184,7 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                   </div>
                 )}
 
+<<<<<<< HEAD
                 {/* 6. Visualizations Page Element */}
                 {activeFileNode.title === "Visualizations" && (
                   <div className="bg-[#111827] border border-gray-900 rounded-2xl p-6.5 space-y-6">
@@ -3228,6 +3550,8 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                   </div>
                 )}
 
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
                 {/* LOCAL SANDBOX WORKSPACE TERMINAL (Sustains focus mode inside Explorer) */}
                 <div id="ide-sandbox-playground" className="bg-[#111827] border border-gray-900 rounded-2xl p-6 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-900 pb-4">
@@ -3393,7 +3717,10 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
                   {
+<<<<<<< HEAD
                     id: "frontend-architect",
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
                     title: "Frontend Architect",
                     role: "L5 UI Systems Professional",
                     desc: "Syllabus stresses: Cache pipelines, component layouts boundaries, low-latency render passes, OOP solid designs.",
@@ -3401,7 +3728,10 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                     topics: ["arrays", "hashing", "oop-solid-code-design", "sys-design-caching-layers"]
                   },
                   {
+<<<<<<< HEAD
                     id: "faang-sde2",
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
                     title: "FAANG SDE II Profile",
                     role: "L4 Core SWE Engineering",
                     desc: "Syllabus stresses: Linear traversals, graph cycle track topological, OS concurrent thread loops, normalizations.",
@@ -3409,7 +3739,10 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                     topics: ["arrays", "recursion", "graphs", "dbms-normalization"]
                   },
                   {
+<<<<<<< HEAD
                     id: "ai-platform-architect",
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
                     title: "Advanced AI Platform Architect",
                     role: "L6 Machine Learning Lead",
                     desc: "Syllabus stresses: Neural weights derivatives, sharding topologies, transformer elements layers, parallel search bounds.",
@@ -3437,6 +3770,7 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                       </div>
                     </div>
 
+<<<<<<< HEAD
                     <div className="flex flex-col gap-2 pt-1">
                       <button
                         onClick={() => {
@@ -3461,6 +3795,22 @@ export const AdvancedNotes: React.FC<AdvancedNotesProps> = ({ onNavigate, onStar
                         <Download size={12} /> Download PDF Guide
                       </button>
                     </div>
+=======
+                    <button
+                      onClick={() => {
+                        // Find first matching topic to jump to
+                        const firstCode = mapUnit.topics[0];
+                        const matched = masterTree.find(n => n.id.includes(firstCode));
+                        if (matched) {
+                          handleSelectFile(matched.id);
+                          setActiveView("explorer");
+                        }
+                      }}
+                      className="w-full py-2 bg-gray-950 hover:bg-gray-900 border border-gray-800 hover:border-cyan-500/10 rounded-lg text-xs font-bold text-center text-cyan-400 transition-all flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      Verify Pipeline <ArrowRight size={12} />
+                    </button>
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
                   </div>
                 ))}
               </div>

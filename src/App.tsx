@@ -22,7 +22,10 @@ import { RefundPolicy } from "./components/RefundPolicy";
 import { PrivacyPolicy } from "./components/PrivacyPolicy";
 import { Footer } from "./components/Footer";
 import { Loader2 } from "lucide-react";
+<<<<<<< HEAD
 import { InterviewCodingWorkspace } from "./components/prepare/InterviewCodingWorkspace";
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
 
 type View = 
   | "dashboard" 
@@ -48,8 +51,12 @@ type View =
   | "roadmap"
   | "company-intel"
   | "voice-lab"
+<<<<<<< HEAD
   | "leaderboard"
   | "coding-workspace";
+=======
+  | "leaderboard";
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -74,7 +81,10 @@ function App() {
     setCurrentPath(path);
   };
   const [activeInterview, setActiveInterview] = useState<{ company: string; role: string; interviewerId: string; difficulty: string; resumeText: string } | null>(null);
+<<<<<<< HEAD
   const [activeCodingProblemId, setActiveCodingProblemId] = useState<string>("LC-76");
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   const [lastResults, setLastResults] = useState<any>(null);
   const [interviewsCount, setInterviewsCount] = useState<number>(0);
 
@@ -261,12 +271,20 @@ function App() {
 
   return (
     <div className="flex h-screen bg-[#030712] text-slate-100 overflow-hidden font-sans">
+<<<<<<< HEAD
       {view !== "interview" && view !== "evaluation" && view !== "coding-workspace" && (
+=======
+      {view !== "interview" && view !== "evaluation" && (
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
         <Sidebar activeItem={view} onNavigate={handleNavigate} user={user} />
       )}
       
       <div className="flex-1 flex flex-col overflow-hidden">
+<<<<<<< HEAD
         {view !== "interview" && view !== "evaluation" && view !== "coding-workspace" && <Header user={user} />}
+=======
+        {view !== "interview" && view !== "evaluation" && <Header user={user} />}
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
         
         <main className="flex-1 overflow-y-auto">
           {view === "dashboard" && (
@@ -301,6 +319,7 @@ function App() {
             />
           )}
 
+<<<<<<< HEAD
           {view === "coding-workspace" && (
             <InterviewCodingWorkspace
               initialProblemId={activeCodingProblemId}
@@ -309,6 +328,8 @@ function App() {
             />
           )}
 
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
           {view === "settings" && (
             <Settings onBack={() => setView("dashboard")} />
           )}
@@ -341,10 +362,13 @@ function App() {
               user={user}
               onNavigate={handleNavigate}
               onStartInterview={handleStartInterview}
+<<<<<<< HEAD
               onStartCoding={(problemId) => {
                 setActiveCodingProblemId(problemId);
                 setView("coding-workspace");
               }}
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
             />
           )}
 
@@ -372,7 +396,11 @@ function App() {
             <PrivacyPolicy onBack={() => setView("dashboard")} />
           )}
 
+<<<<<<< HEAD
           {view !== "interview" && view !== "evaluation" && view !== "coding-workspace" && (
+=======
+          {view !== "interview" && view !== "evaluation" && (
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
             <Footer onNavigate={handleNavigate} />
           )}
         </main>

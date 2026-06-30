@@ -127,6 +127,7 @@ service cloud.firestore {
                                  isValidDraft(request.resource.data) &&
                                  uidUnchanged('userId');
       }
+<<<<<<< HEAD
 
       match /knowledge_progress/stats {
         allow read: if isOwner(userId);
@@ -152,6 +153,8 @@ service cloud.firestore {
     match /curated_roadmaps/{roadmapId} {
       allow read: if isAuthenticated();
       allow write: if false;
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
     }
 
     match /interviews/{interviewId} {

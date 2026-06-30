@@ -160,6 +160,7 @@
         "content": { "type": "string" },
         "createdAt": { "type": "timestamp" }
       }
+<<<<<<< HEAD
     },
     "CuratedProblem": {
       "title": "CuratedProblem",
@@ -226,6 +227,8 @@
         "finalChecklist": { "type": "array", "items": { "type": "string" } }
       },
       "required": ["roadmapId", "title", "targetRole"]
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
     }
   },
   "firestore": {
@@ -252,6 +255,7 @@
         "$ref": "#/entities/UserNote"
       },
       "description": "Stores custom user-authored notes and custom annotations in the knowledge hub."
+<<<<<<< HEAD
     },
     "/curated_problems/{problemId}": {
       "schema": {
@@ -270,6 +274,8 @@
         "$ref": "#/entities/CuratedRoadmap"
       },
       "description": "Curated professional multi-page roadmap data guides."
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
     }
   }
 }

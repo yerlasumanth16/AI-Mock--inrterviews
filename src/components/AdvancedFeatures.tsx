@@ -40,10 +40,16 @@ interface AdvancedFeaturesProps {
   user: any;
   onNavigate: (view: string) => void;
   onStartInterview: (company: string, role: string, interviewerId: string, difficulty: string, resumeText: string) => void;
+<<<<<<< HEAD
   onStartCoding?: (problemId: string) => void;
 }
 
 export const AdvancedFeatures: React.FC<AdvancedFeaturesProps> = ({ view, user, onNavigate, onStartInterview, onStartCoding }) => {
+=======
+}
+
+export const AdvancedFeatures: React.FC<AdvancedFeaturesProps> = ({ view, user, onNavigate, onStartInterview }) => {
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
   // --- CONCEPT LIBRARY STATE ---
   const [selectedConcept, setSelectedConcept] = useState<string>("Sliding Window");
 
@@ -604,7 +610,10 @@ export const AdvancedFeatures: React.FC<AdvancedFeaturesProps> = ({ view, user, 
           user={user} 
           onNavigate={onNavigate} 
           onStartInterview={onStartInterview} 
+<<<<<<< HEAD
           onStartCoding={onStartCoding}
+=======
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
         />
       )}
 
@@ -618,7 +627,11 @@ export const AdvancedFeatures: React.FC<AdvancedFeaturesProps> = ({ view, user, 
 
       {/* --- RENDER VIEW 4: INTERVIEW NOTES --- */}
       {view === "notes" && (
+<<<<<<< HEAD
         <AdvancedNotes onNavigate={onNavigate} onStartCoding={onStartCoding} />
+=======
+        <AdvancedNotes />
+>>>>>>> ad1a6b105fc8557af6566f43acf87d03c20211d4
       )}
 
       {/* --- RENDER NEW: SMART PRACTICE ROADMAP --- */}
